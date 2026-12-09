@@ -43,7 +43,10 @@ const MINI_PLAYER_CSS = `
   svg { width: 100%; height: 100%; fill: currentColor; }
   .volume { flex: none; height: 86cqh; display: flex; flex-direction: column;
             align-items: center; gap: 1cqh; }
-  .volume input { flex: 1; writing-mode: vertical-lr; direction: rtl; width: 10cqh; }
+  /* A vertical range has a fixed natural length (~130px) and flex items don't
+     shrink below theirs by default, so it overflowed the player. Let it shrink. */
+  .volume input { flex: 1 1 0; height: 0; min-height: 0; width: 10cqh;
+                  writing-mode: vertical-lr; direction: rtl; }
   .volume.muted input { opacity: 0.4; }
   input[type=range] { appearance: none; background: transparent; margin: 0; cursor: pointer; }
   input[type=range]::-moz-range-track { block-size: 2cqh; border-radius: 1cqh; background: #555; }
