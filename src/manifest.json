@@ -13,6 +13,10 @@
       ],
       "js": [
         "selectors.js",
+        "icons.js",
+        "util.js",
+        "page.js",
+        "mini-player.js",
         "content.js"
       ],
       "run_at": "document_idle"
