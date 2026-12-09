@@ -7,7 +7,7 @@ A Firefox extension that "unpins" the YouTube Music player bar into a small floa
 ## What it does
 - Adds a pop-out button to YouTube Music's player bar. Click it and a small, wide (5:1) window opens and stays on top of other apps.
 - Shows the cover, title, artist, album, progress and time, updated live.
-- Controls: previous, play/pause, next, seek, like, dislike, shuffle, repeat (off / all / one), volume and mute. Everything stays in sync with YouTube Music both ways.
+- Controls: previous, play/pause, next, seek, like, dislike, shuffle, repeat (off / all / one), volume and mute. Everything stays in sync with YouTube Music both ways. Shuffle is a one-off action: YouTube Music doesn't show it as on or off, so the mini-player doesn't either.
 - Resizing scales the whole player evenly; extra space becomes black bars.
 - If YouTube Music changes its page and a control can't be found, the mini-player says which one.
 
