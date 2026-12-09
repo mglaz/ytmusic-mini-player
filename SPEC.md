@@ -89,6 +89,9 @@ A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 ## Open questions
 - ~~Default window size and position~~: 600 x 120 (5:1), placed by the browser. Used through the MVP test without complaint.
 
+## To check later
+- (Maciej, 2026-12-09) Does it work signed out of YouTube Music? Expected: playback controls work, like/dislike make YouTube Music ask you to sign in. Test in a private window with the extension allowed there. Not tested yet.
+
 ## Future ideas (not v1)
 - Customise which controls the mini-player shows.
 - (Maciej, 2026-12-09) Clicking the cover or title jumps back to the YouTube Music tab.
