@@ -13,6 +13,16 @@ export default [
     },
   },
   {
+    // Content scripts are classic scripts (Firefox can't load them as modules).
+    // They share one scope, in manifest order: selectors.js, then content.js.
+    files: ["src/selectors.js", "src/content.js"],
+    languageOptions: { sourceType: "script" },
+  },
+  {
+    files: ["src/content.js"],
+    languageOptions: { globals: { SELECTORS: "readonly", cloneInto: "readonly" } },
+  },
+  {
     files: ["test/**/*.js", "*.config.js"],
     languageOptions: {
       ecmaVersion: "latest",

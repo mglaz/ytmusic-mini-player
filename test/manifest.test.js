@@ -18,4 +18,10 @@ describe("manifest", () => {
     expect(manifest.optional_permissions ?? []).toEqual([]);
     expect(manifest.optional_host_permissions ?? []).toEqual([]);
   });
+
+  it("runs content scripts on music.youtube.com only", () => {
+    for (const script of manifest.content_scripts ?? []) {
+      expect(script.matches).toEqual(["https://music.youtube.com/*"]);
+    }
+  });
 });

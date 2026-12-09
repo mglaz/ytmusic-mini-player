@@ -3,13 +3,29 @@
   "name": "YouTube Music Mini-Player",
   "version": "0.0.1",
   "description": "Floating always-on-top mini-player for YouTube Music.",
-  "host_permissions": ["https://music.youtube.com/*"],
+  "host_permissions": [
+    "https://music.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "selectors.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "ytmusic-mini-player@mglaz",
       "strict_min_version": "151.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   }
