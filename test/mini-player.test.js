@@ -17,7 +17,6 @@ const STATE = {
   album: "Album",
   artwork: "https://example.test/cover.jpg",
   like: "LIKE",
-  shuffle: null,
   repeat: "ONE",
   volume: 40,
   muted: false,
@@ -63,12 +62,37 @@ describe("mini-player", () => {
       like: null,
       repeat: null,
       volumeControl: false,
-      available: { ...STATE.available, next: false },
+      available: { ...STATE.available, next: false, dislike: false, shuffle: false },
     });
     expect(button("Next button not found").classList.contains("unknown")).toBe(true);
-    expect(button("Like button not found").classList.contains("unknown")).toBe(true);
-    expect(button("Repeat button not found").classList.contains("unknown")).toBe(true);
+    // Button there but state unreadable vs. button missing: different messages.
+    expect(button("Like state not readable").classList.contains("unknown")).toBe(true);
+    expect(button("Dislike button not found").classList.contains("unknown")).toBe(true);
+    expect(button("Repeat state not readable").classList.contains("unknown")).toBe(true);
+    expect(button("Shuffle button not found").classList.contains("unknown")).toBe(true);
     expect(button("YouTube Music volume control not found")).not.toBeNull();
+  });
+
+  it("shows shuffle as a plain action, never on or off", () => {
+    ui.render(STATE);
+    const shuffle = button("Shuffle");
+    expect(shuffle.classList.contains("on")).toBe(false);
+    expect(shuffle.classList.contains("unknown")).toBe(false);
+  });
+
+  it("unfreezes the seek bar if a drag ends without a change event", () => {
+    vi.useFakeTimers();
+    ui.render(STATE);
+    const seekBar = document.querySelector('input[aria-label="Seek"]');
+    seekBar.value = "10";
+    seekBar.dispatchEvent(new window.Event("input"));
+    ui.render({ ...STATE, currentTime: 100 });
+    expect(seekBar.value).toBe("10"); // held while dragging
+    window.dispatchEvent(new window.Event("pointerup"));
+    vi.advanceTimersByTime(300);
+    ui.render({ ...STATE, currentTime: 100 });
+    expect(seekBar.value).toBe("100"); // updating again
+    vi.useRealTimers();
   });
 
   it("shows errors", () => {

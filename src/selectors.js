@@ -4,7 +4,7 @@
 // these must say so visibly when one stops matching.
 // Loaded as a plain content script, first, so later scripts share its scope.
 
-/* exported SELECTORS, PAGE_ATTRIBUTES */
+/* exported SELECTORS, PAGE_ATTRIBUTES, PLAYER_METHODS */
 const SELECTORS = Object.freeze({
   // Standard element, not YouTube Music specific. Time, duration, play/pause.
   video: "video",
@@ -24,19 +24,32 @@ const SELECTORS = Object.freeze({
     "ytmusic-player-bar ytmusic-like-button-renderer #button-shape-dislike button",
   shuffleButton: "ytmusic-player-bar .shuffle",
   repeatButton: "ytmusic-player-bar .repeat",
-  // YouTube's player element. Its page-world methods (getVolume, setVolume,
-  // isMuted, mute, unMute) drive YouTube Music's own volume, so its slider
-  // stays in sync. Setting <video>.volume directly does not (spike 1, 2026-12-09).
+  // YouTube's player element. Its page-world methods (PLAYER_METHODS below)
+  // drive YouTube Music's own volume, so its slider stays in sync. Setting
+  // <video>.volume directly does not (spike 1, 2026-12-09).
   moviePlayer: "#movie_player",
   // YouTube Music's volume slider. Read-only fallback for the volume level.
   volumeSlider: "ytmusic-player-bar #volume-slider",
 });
 
 const PAGE_ATTRIBUTES = Object.freeze({
-  // On likeRenderer: "LIKE" | "DISLIKE" | "INDIFFERENT".
+  // On likeRenderer, one of likeValues.
   likeStatus: "like-status",
-  // On playerBar: "NONE" | "ALL" | "ONE". Checked in this order.
-  repeatMode: ["repeat-mode", "repeat-mode_"],
-  // On shuffleButton, if YouTube Music exposes an on/off state at all.
-  shuffleOn: "aria-pressed",
+  likeValues: Object.freeze(["LIKE", "DISLIKE", "INDIFFERENT"]),
+  // On playerBar, one of repeatValues. Names checked in this order.
+  repeatMode: Object.freeze(["repeat-mode", "repeat-mode_"]),
+  repeatValues: Object.freeze(["NONE", "ALL", "ONE"]),
+  // On volumeSlider: its level 0-100. Names checked in this order.
+  volumeLevel: Object.freeze(["aria-valuenow", "value"]),
+  // Shuffle has no on/off state: YouTube Music's shuffle button shuffles the
+  // queue once and looks the same afterwards (Maciej, 2026-12-09).
+});
+
+// Methods on the moviePlayer element (page world) used for volume and mute.
+const PLAYER_METHODS = Object.freeze({
+  getVolume: "getVolume",
+  setVolume: "setVolume",
+  isMuted: "isMuted",
+  mute: "mute",
+  unMute: "unMute",
 });
