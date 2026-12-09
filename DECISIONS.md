@@ -13,3 +13,10 @@ Only what actually happened, with dates.
 - 2026-12-09: Firefox version and X11/Wayland left for Claude Code to detect on his machine, since Maciej didn't know them. First build step made a spike that tests always-on-top before anything else.
 - 2026-12-09: Stack: plain JavaScript extension, Node only for dev tools (web-ext, tests). No Python venv needed; npm dev dependencies play that role.
 - 2026-12-09: Practice check against his article before building. Build moves to Claude Code on his machine (needs his Firefox and signed-in YouTube Music). Setup and build are separate sessions: setup first, then a fresh session builds from the spec.
+- 2026-12-09: Setup session (Claude Code, following SETUP.md). Machine: Linux Mint 22.3 (Ubuntu 24.04 base), X11 session, Cinnamon desktop, Firefox 162. X11 means the always-on-top spike shouldn't hit Wayland's window-stacking limits.
+- 2026-12-09: Node wasn't installed. Maciej chose nvm (user-level, no sudo) over apt, whose Node 18 is too old. Installed Node 26.15.0 LTS, npm 11.21.3.
+- 2026-12-09: Dev tooling: web-ext, eslint (flat config), vitest + jsdom, all as dev dependencies. `npm run check` = eslint + `web-ext lint` + tests. First test guards the manifest: MV3, host access to music.youtube.com only, no other permissions.
+- 2026-12-09: Manifest given a Gecko ID (`ytmusic-mini-player@mglaz`), `strict_min_version` 151.0 (Document PiP), and `data_collection_permissions: none`, so `web-ext lint` passes with zero warnings and the no-data promise is declared in the manifest itself.
+- 2026-12-09: Stop hook adjusted from SETUP.md: nvm only puts npm on PATH in interactive shells, so the hook as written would have failed and blocked every stop. Added a guard that loads nvm when npm isn't found.
+- 2026-12-09: `npm audit` reports 3 moderate advisories in minimatch, pulled in by web-ext (dev-only, never shipped). The suggested fix downgrades web-ext, so left as is.
+- 2026-12-09: Public repo created at https://github.com/mglaz/ytmusic-mini-player and the setup commit pushed to main. Later work goes through branches and PRs.
