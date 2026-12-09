@@ -68,7 +68,12 @@
     for (const type of ["click", "mousedown", "mouseup", "pointerdown", "pointerup", "touchstart", "touchend"]) {
       btn.addEventListener(type, (event) => event.stopPropagation());
     }
-    btn.addEventListener("click", () => openMiniPlayer());
+    btn.addEventListener("click", () => {
+      // A clicked button keeps keyboard focus, and Space or Enter would then
+      // "click" it again (reopening the mini-player). Let go of the focus.
+      btn.blur();
+      openMiniPlayer();
+    });
     return btn;
   }
 
@@ -158,7 +163,7 @@
       for (const e of videoEvents) video?.addEventListener(e, scheduleRender);
     };
 
-    // Player bar changes: like, repeat, shuffle state.
+    // Player bar changes: like and repeat state, buttons appearing or going.
     const observer = new MutationObserver(scheduleRender);
     let observedBar = null;
     const watchBar = () => {
