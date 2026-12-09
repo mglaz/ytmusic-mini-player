@@ -24,7 +24,7 @@ A Firefox extension that "unpins" the YouTube Music player bar into a small floa
 
 ## Ways to open it
 1. **Button in the YouTube Music player bar** (next to the volume/repeat/shuffle icons), with a picture-in-picture icon. Primary.
-2. **Toolbar button** (extension icon, top right of Firefox). The API only opens a window in response to a click *in the page*, so a toolbar click may not be allowed to open it directly. The toolbar button focuses the YouTube Music tab (opens one if there's none) and tries; if Firefox refuses, it shows why and highlights the in-page button.
+2. **Toolbar button** (extension icon, top right of Firefox). The API only opens a window in response to a click *in the page*, so a toolbar click may not be allowed to open it directly. The toolbar button focuses the YouTube Music tab (opens one if there's none) and tries; if Firefox refuses, it shows why and highlights the in-page button. Spike 2 (2026-12-09): Firefox refuses ("requires user activation"), so the highlight is what the toolbar button does.
 
 ## Mini-player contents
 - Album cover, song title, artist, album name
@@ -80,7 +80,7 @@ A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 ## To check during setup (Claude Code does this on Maciej's machine)
 - Firefox version is 151 or newer.
 - Operating system, and on Linux whether the desktop session is X11 or Wayland. On Wayland, some desktops don't let apps keep a window on top. **First build step is a spike:** open a Document Picture-in-Picture window from a button on music.youtube.com and confirm it stays above another app. If it doesn't, stop and rethink before building the rest.
-- Whether the toolbar icon can open the window (second spike). Built; result pending.
+- Whether the toolbar icon can open the window (second spike). Result: no, Firefox requires a click in the page; the fallback (focus tab, flash in-page button) works.
 - In the first spike, also check: does the window have a title bar, or can it be dragged from anywhere? Can its shape (aspect ratio) be kept when resizing? Can it be moved to the centre of the screen (for "Reopen")?
 - **Spike 1 results (2026-12-09, Firefox 162, X11/Cinnamon):** stays on top of other apps; has a Firefox title bar; Alt+drag works; shape can't be locked; can't be moved from code; `<video>` volume survives song changes but YouTube Music's slider doesn't follow it.
 
@@ -92,4 +92,5 @@ A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 - (Maciej, 2026-12-09) Clicking the cover or title jumps back to the YouTube Music tab.
 - (Maciej, 2026-12-09) Run YouTube Music out of sight, in a separate hidden or minimal browser window, so the music tab isn't a distraction. Keep bookmarked playlists, or paste a playlist link, and play it with or without shuffle from the mini-player, with all the other controls.
 - (Maciej, 2026-12-09) Designable, dynamic backgrounds for the mini-player: flowing red motion (colour selectable), cursor-reactive, music-reactive, and colours taken from the album cover.
+- (Maciej, 2026-12-09) Optional one-line text: title, artist and album on the same row, scrolling sideways (like a news ticker) when they don't fit.
 - (Maciej, 2026-12-09) Borderless look: hide Firefox's address strip and the title bar. Not possible from the extension; possible as an optional personal tweak (`userChrome.css` for the strip, removing the window manager's title bar on X11), with documented trade-offs.

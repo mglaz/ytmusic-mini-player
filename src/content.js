@@ -63,6 +63,11 @@
         borderRadius: "50%",
       });
     }
+    // Clicks on the player bar's background open YouTube Music's full player.
+    // Keep our button's clicks from reaching it.
+    for (const type of ["click", "mousedown", "mouseup", "pointerdown", "pointerup", "touchstart", "touchend"]) {
+      btn.addEventListener(type, (event) => event.stopPropagation());
+    }
     btn.addEventListener("click", () => openMiniPlayer("in-page button"));
     return btn;
   }
@@ -203,12 +208,17 @@
   // ---------- toolbar button (background.js) ----------
 
   // If the toolbar click can't open the window, point at the in-page button (SPEC.md).
+  // Firefox only opens the window after a click inside the page, and a toolbar
+  // click doesn't count (spike 2, 2026-12-09), so this is the usual outcome.
   function highlightButton(reason) {
     const btn = document.getElementById(BUTTON_ID);
     const toast = document.createElement("div");
-    toast.textContent =
-      `The toolbar button couldn't open the mini-player (${reason}). ` +
-      (btn ? "Click the flashing button in the player bar." : "The in-page button wasn't found either.");
+    const userActivation = /user activation/i.test(reason);
+    toast.textContent = userActivation
+      ? "Firefox only opens the mini-player from a click on this page. " +
+        (btn ? "Click the flashing button in the player bar." : "The player-bar button wasn't found either.")
+      : `The mini-player couldn't open (${reason}). ` +
+        (btn ? "Try the flashing button in the player bar." : "The player-bar button wasn't found either.");
     Object.assign(toast.style, {
       position: "fixed",
       right: "16px",
