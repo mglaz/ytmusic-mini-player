@@ -15,7 +15,8 @@ export default [
   {
     // Content scripts are classic scripts (Firefox can't load them as modules).
     // They share one scope, in manifest order: selectors.js, then content.js.
-    files: ["src/selectors.js", "src/content.js"],
+    // background.js is a classic event-page script too.
+    files: ["src/selectors.js", "src/content.js", "src/background.js"],
     languageOptions: { sourceType: "script" },
   },
   {

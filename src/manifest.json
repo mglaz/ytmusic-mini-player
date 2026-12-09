@@ -18,6 +18,16 @@
       "run_at": "document_idle"
     }
   ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "Open YouTube Music mini-player",
+    "default_icon": "icons/popout-note.svg",
+    "default_area": "navbar"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "ytmusic-mini-player@mglaz",

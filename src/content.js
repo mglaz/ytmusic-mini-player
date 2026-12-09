@@ -82,7 +82,7 @@
         borderRadius: "50%",
       });
     }
-    btn.addEventListener("click", openPip);
+    btn.addEventListener("click", () => openPip("in-page button"));
     return btn;
   }
 
@@ -122,27 +122,77 @@
     return null;
   }
 
-  async function openPip() {
+  // Returns { opened: true } or { opened: false, error }. `via` says what
+  // triggered it, for the log. Alerts only for the in-page button, since the
+  // toolbar path shows its own message.
+  async function openPip(via) {
+    const fail = (error) => {
+      log(`Open via ${via} failed: ${error}`);
+      if (via === "in-page button") alert(`Mini-player spike: could not open the window.\n${error}`);
+      return { opened: false, error };
+    };
     const found = getDocPipApi();
-    if (!found) {
-      log("documentPictureInPicture is NOT available in this Firefox. Stopping.");
-      alert("Mini-player spike: documentPictureInPicture is not available in this browser.");
-      return;
-    }
+    if (!found) return fail("documentPictureInPicture is NOT available in this Firefox.");
     let options = { ...PIP_SIZE };
     if (found.world !== "content script") options = cloneInto(options, window);
     let pip;
     try {
-      // Must be called straight from the click (user activation).
+      // Needs user activation: a recent click or key press inside this page.
       pip = await found.api.requestWindow(options);
     } catch (err) {
-      log(`requestWindow failed: ${err?.name}: ${err?.message}`);
-      alert(`Mini-player spike: could not open the window.\n${err?.name}: ${err?.message}`);
-      return;
+      return fail(`${err?.name}: ${err?.message}`);
     }
-    log(`PiP window opened (API reached from: ${found.world}).`);
+    log(`PiP window opened via ${via} (API reached from: ${found.world}).`);
     buildPipUi(pip);
+    return { opened: true };
   }
+
+  // ---------- spike 2: requests from the toolbar button (background.js) ----------
+
+  // Fallback from SPEC.md: if the toolbar can't open the window, point at the
+  // in-page button instead.
+  function highlightButton(reason) {
+    const btn = document.getElementById(BUTTON_ID);
+    const toast = document.createElement("div");
+    toast.textContent =
+      `Toolbar button couldn't open the mini-player (${reason}). ` +
+      (btn ? "Click the highlighted button." : "In-page button not found either.");
+    Object.assign(toast.style, {
+      position: "fixed",
+      right: "16px",
+      bottom: "140px",
+      maxWidth: "360px",
+      zIndex: "10000",
+      background: "#222",
+      color: "#fff",
+      border: "2px solid #f33",
+      borderRadius: "8px",
+      padding: "10px 14px",
+      font: "14px/1.4 system-ui, sans-serif",
+    });
+    document.body.append(toast);
+    let flashes = 0;
+    const timer = setInterval(() => {
+      flashes += 1;
+      if (btn) btn.style.outline = flashes % 2 ? "3px solid #f33" : "none";
+      if (flashes >= 16) {
+        clearInterval(timer);
+        if (btn) btn.style.outline = "none";
+        toast.remove();
+      }
+    }, 500);
+  }
+
+  browser.runtime.onMessage.addListener((message) => {
+    if (message?.type !== "toolbar-open") return undefined;
+    log(`Toolbar button clicked (YouTube Music tab was ${message.tabWasActive ? "already active" : "in the background"}).`);
+    return openPip(`toolbar (${message.tabWasActive ? "tab active" : "tab focused first"})`).then(
+      (result) => {
+        if (!result.opened) highlightButton(result.error);
+        return result;
+      },
+    );
+  });
 
   // ---------- PiP window contents ----------
 

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="context-fill" fill-opacity="context-fill-opacity">
+  <!-- Pop-out window (frame + smaller box in the corner) with a music note. -->
+  <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5zm2 0v14h14V5H5z"/>
+  <rect x="11" y="11" width="7" height="5" rx="1"/>
+  <path d="M9 6v4.3a1.8 1.8 0 1 0 1 1.6V8h2V6H9z"/>
+</svg>
