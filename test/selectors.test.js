@@ -1,11 +1,8 @@
 /* global document */
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { loadScripts } from "./load.js";
 
-// selectors.js is a classic content script (no exports), so evaluate it here.
-const source = readFileSync(resolve(import.meta.dirname, "../src/selectors.js"), "utf8");
-const SELECTORS = new Function(`${source}\nreturn SELECTORS;`)();
+const { SELECTORS, PAGE_ATTRIBUTES } = loadScripts(["selectors.js"], ["SELECTORS", "PAGE_ATTRIBUTES"]);
 
 describe("selectors", () => {
   it("is a frozen object of non-empty strings", () => {
@@ -20,5 +17,9 @@ describe("selectors", () => {
     for (const [name, value] of Object.entries(SELECTORS)) {
       expect(() => document.querySelector(value), name).not.toThrow();
     }
+  });
+
+  it("keeps page attribute names frozen alongside", () => {
+    expect(Object.isFrozen(PAGE_ATTRIBUTES)).toBe(true);
   });
 });
