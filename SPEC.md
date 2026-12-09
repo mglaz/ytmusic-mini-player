@@ -93,6 +93,14 @@ A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 - (Maciej, 2026-12-09) Does it work signed out of YouTube Music? Expected: playback controls work, like/dislike make YouTube Music ask you to sign in. Test in a private window with the extension allowed there. Not tested yet.
 
 ## Future ideas (not v1)
+
+### Planned for v2 (Maciej, 2026-12-09)
+Goal: YouTube Music without a visible tab, so the mini-player is all you see.
+- **The tab becomes the mini-player.** Instead of a separate floating window next to a full tab, the YouTube Music tab itself is turned into the compact player, with a button to pop it back out into a normal browser window. Needs a spike: an extension can move a tab into its own small window, but that window isn't always on top by itself, and the floating Document PiP window closes if its tab closes.
+- **Choose music without the YouTube Music page:** playlist bookmarks, and a box to paste a playlist link, in the extension's menu. Play with or without shuffle.
+- **Start a mix from a song you like:** a button in the mini-player that starts YouTube Music's mix (radio) based on the current song.
+
+### Other ideas
 - Customise which controls the mini-player shows.
 - (Maciej, 2026-12-09) Clicking the cover or title jumps back to the YouTube Music tab.
 - (Maciej, 2026-12-09) Run YouTube Music out of sight, in a separate hidden or minimal browser window, so the music tab isn't a distraction. Keep bookmarked playlists, or paste a playlist link, and play it with or without shuffle from the mini-player, with all the other controls.
