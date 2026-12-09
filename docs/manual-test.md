@@ -1,6 +1,6 @@
 # Manual test checklist
 
-Run in Firefox (151+), signed in to YouTube Music, before calling v1 done (SPEC.md, "Definition of done").
+Run in Firefox (151+), signed in to YouTube Music, before each release (SPEC.md, "Definition of done").
 Tick each box; write what went wrong next to any that fail.
 
 ## Setup
@@ -9,6 +9,7 @@ Tick each box; write what went wrong next to any that fail.
 
 ## Opening
 - [ ] A pop-out icon (window with a music note) is in the player bar, near volume/repeat/shuffle. Not a red round button in the corner.
+- [ ] Pressing Space afterwards pauses/plays the music and does NOT reopen the mini-player.
 - [ ] Clicking it opens the mini-player (wide, short, 5:1), and YouTube Music's page stays as it was (the full player doesn't unroll).
 - [ ] Clicking the player-bar icon while the mini-player is open closes it and opens a new one ("Reopen"). Note where it appears.
 
@@ -28,7 +29,7 @@ Tick each box; write what went wrong next to any that fail.
 - [ ] Previous / next: YouTube Music changes song.
 - [ ] Like: YouTube Music shows liked; click again removes it.
 - [ ] Dislike: same.
-- [ ] Shuffle: YouTube Music shuffles. Does the mini-player's shuffle icon show on/off? Does YouTube Music's?
+- [ ] Shuffle: YouTube Music shuffles the queue. (No on/off state to check: YouTube Music doesn't show one.)
 - [ ] Repeat: cycles off → all → one → off, matching YouTube Music's repeat button.
 - [ ] Volume bar: YouTube Music's volume slider moves with it, and the sound changes.
 - [ ] Mute: YouTube Music mutes; icon changes; unmute restores.
@@ -58,3 +59,4 @@ Tick each box; write what went wrong next to any that fail.
 ## Runs
 - 2026-12-09, Maciej, Firefox 162 / Linux Mint (X11): all pass except: toolbar icon can't open the window directly (Firefox needs a click in the page; fallback message + flashing button works, as the spec allows), and the in-page button also opened YouTube Music's full player (fixed after this run, needs a recheck). Shuffle works.
 - 2026-12-09, Maciej: shuffle confirmed working. MVP agreed done; toolbar button removed afterwards (not in this checklist any more).
+- 2026-12-09: post-MVP fixes (PR #6) merged without a Firefox recheck. Still to check: Space after opening the mini-player pauses the music and doesn't reopen it.

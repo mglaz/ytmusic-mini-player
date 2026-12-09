@@ -3,7 +3,7 @@
 // Sources, most stable first: <video>, Media Session metadata, then the
 // player bar's DOM for what those don't expose (SPEC.md).
 
-/* global SELECTORS, PAGE_ATTRIBUTES, pickArtwork */
+/* global SELECTORS, PAGE_ATTRIBUTES, PLAYER_METHODS, pickArtwork */
 /* exported PageError, readState, pageActions */
 
 // An error whose message is shown to the user as is ("Next button not found").
@@ -25,12 +25,21 @@ function pageWorld(el) {
   return el?.wrappedJSObject ?? el;
 }
 
-// YouTube's player API, if its volume methods are there.
+// YouTube's player API, if its volume methods are there. Returned as plain
+// functions so callers don't repeat the page's method names.
 function playerApi() {
   const player = pageWorld(findOnPage(SELECTORS.moviePlayer));
-  const methods = ["getVolume", "setVolume", "isMuted", "mute", "unMute"];
-  if (player && methods.every((m) => typeof player[m] === "function")) return player;
-  return null;
+  if (!player) return null;
+  const names = Object.values(PLAYER_METHODS);
+  if (!names.every((m) => typeof player[m] === "function")) return null;
+  const call = (name) => (...args) => player[name](...args);
+  return {
+    getVolume: call(PLAYER_METHODS.getVolume),
+    setVolume: call(PLAYER_METHODS.setVolume),
+    isMuted: call(PLAYER_METHODS.isMuted),
+    mute: call(PLAYER_METHODS.mute),
+    unMute: call(PLAYER_METHODS.unMute),
+  };
 }
 
 function readMetadata() {
@@ -51,23 +60,16 @@ function readMetadata() {
 
 function readLike() {
   const status = findOnPage(SELECTORS.likeRenderer)?.getAttribute(PAGE_ATTRIBUTES.likeStatus);
-  return ["LIKE", "DISLIKE", "INDIFFERENT"].includes(status) ? status : null;
+  return PAGE_ATTRIBUTES.likeValues.includes(status) ? status : null;
 }
 
 function readRepeat() {
   const bar = findOnPage(SELECTORS.playerBar);
   for (const name of PAGE_ATTRIBUTES.repeatMode) {
     const mode = bar?.getAttribute(name);
-    if (["NONE", "ALL", "ONE"].includes(mode)) return mode;
+    if (PAGE_ATTRIBUTES.repeatValues.includes(mode)) return mode;
   }
   return null;
-}
-
-function readShuffle() {
-  const value = findOnPage(SELECTORS.shuffleButton)?.getAttribute(PAGE_ATTRIBUTES.shuffleOn);
-  if (value === "true") return true;
-  if (value === "false") return false;
-  return null; // YouTube Music shows no on/off state, or the button is missing
 }
 
 function readVolume(video) {
@@ -80,7 +82,7 @@ function readVolume(video) {
     }
   }
   const slider = findOnPage(SELECTORS.volumeSlider);
-  const raw = slider?.getAttribute("aria-valuenow") ?? slider?.getAttribute("value");
+  const raw = PAGE_ATTRIBUTES.volumeLevel.map((name) => slider?.getAttribute(name)).find((v) => v != null);
   const volume = raw == null ? null : Number(raw);
   return {
     volume: Number.isFinite(volume) ? volume : null,
@@ -101,7 +103,6 @@ function readState() {
     ...meta,
     artwork: meta.artwork || findOnPage(SELECTORS.playerBarCover)?.src || "",
     like: readLike(),
-    shuffle: readShuffle(),
     repeat: readRepeat(),
     ...readVolume(video),
     available: {

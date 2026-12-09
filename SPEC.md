@@ -1,10 +1,12 @@
-# YouTube Music Mini-Player: Spec (v1.2, 2026-12-09)
+# YouTube Music Mini-Player: Spec (v1.3, 2026-12-09)
 
 Status: **approved by Maciej, 2026-12-09**. Building can start. The open question at the bottom uses the proposal until Maciej changes it.
 
 v1.1 (2026-12-09): updated with the spike results and Maciej's decisions after them: 5:1 layout, black bars on resize, volume through YouTube Music's own control, title bar / Alt+drag for moving. Details in DECISIONS.md.
 
 v1.2 (2026-12-09): toolbar button dropped from v1 (Firefox won't open the window from it). MVP agreed done by Maciej; released as 0.1.0.
+
+v1.3 (2026-12-09): shuffle has no on/off state to show; pre-publishing task list; macOS/Windows check.
 
 ## Goal
 A Firefox extension that "unpins" the YouTube Music player bar into a small floating window that stays above every other window, like Firefox's video picture-in-picture, so music can be controlled without switching back to the YouTube Music tab.
@@ -15,7 +17,7 @@ A Firefox extension that "unpins" the YouTube Music player bar into a small floa
 
 ## How it works (technical approach)
 - **Floating window:** the browser's Document Picture-in-Picture API. Firefox shipped it in version 151 (May 2026). It opens an always-on-top window that can hold any HTML, which is exactly what this needs. Chrome has had it since 2023.
-- **Reading state:** a content script on music.youtube.com reads the now-playing state from the page: the `<video>` element (time, duration, volume, mute), the Media Session metadata (title, artist, album, artwork), and the player bar (like/dislike, shuffle, repeat state).
+- **Reading state:** a content script on music.youtube.com reads the now-playing state from the page: the `<video>` element (time, duration, volume, mute), the Media Session metadata (title, artist, album, artwork), and the player bar (like/dislike and repeat state).
 - **Controlling playback:** YouTube Music stays the source of truth and its own UI stays in sync. Per control:
   - Play/pause and seek: through the `<video>` element (a standard browser API; YouTube Music follows it).
   - Next, previous, like, dislike, shuffle, repeat: click YouTube Music's real buttons. They're found by their HTML (selectors in `src/selectors.js`), never by screen position. Prefer YouTube Music's element and class names, not text labels (those change with the UI language) or button order.
@@ -33,7 +35,7 @@ A Firefox extension that "unpins" the YouTube Music player bar into a small floa
 - Progress bar with elapsed / total time, updated every second; click to seek
 - Previous, play/pause, next
 - Like, dislike (state shown, toggles)
-- Shuffle, repeat (state shown, repeat cycles off / all / one like YouTube Music)
+- Shuffle (a one-off action: YouTube Music shows no on/off state for it, so neither does the mini-player), repeat (state shown, cycles off / all / one like YouTube Music)
 - Mute toggle and volume slider (vertical)
 
 ## Layout (agreed 2026-12-09, made 5:1 the same day)
@@ -55,7 +57,7 @@ Five times as wide as tall (Maciej tried 4:1 and asked for flatter, so it covers
 ## Window behaviour
 - **Resizing:** the whole layout scales as one piece, both axes at the same rate, like zooming a picture. No rearranging at different sizes. If the window is dragged to a different shape, the content stays in proportion, centred, with black bars filling the extra space (like video picture-in-picture). The window's shape can't be locked: Firefox only lets a page reshape its PiP window within a few seconds of a click inside it (spike 1).
 - **Moving:** by the title bar Firefox gives the window, or Alt+drag anywhere (a desktop feature on Linux Mint). The window can't be borderless and page content can't move it (spike 1).
-- **Lost window:** "Reopen": clicking the in-page (or toolbar) button while the mini-player is open closes it and opens it again, asking Firefox for its default place. The extension can't move or centre the window itself (`moveTo` is ignored, spike 1).
+- **Lost window:** "Reopen": clicking the in-page button while the mini-player is open closes it and opens it again, asking Firefox for its default place. The extension can't move or centre the window itself (`moveTo` is ignored, spike 1).
 
 ## Icons
 - Inside the mini-player: Google's Material Symbols (Apache 2.0, the style YouTube Music uses), bundled in the extension, never loaded from the network.
@@ -65,7 +67,7 @@ Five times as wide as tall (Maciej tried 4:1 and asked for flatter, so it covers
 A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 1. The mini-player opens from the in-page button and floats above other apps (checked with another app focused on top).
 2. It shows cover, title, artist, album, progress and time, all matching YouTube Music, and they update when the song changes.
-3. Every control works and its state matches YouTube Music both ways (change it in the mini-player, YouTube Music updates; change it in YouTube Music, the mini-player updates): prev, play/pause, next, seek, like, dislike, shuffle, repeat, mute, volume.
+3. Every control works and its state matches YouTube Music both ways (change it in the mini-player, YouTube Music updates; change it in YouTube Music, the mini-player updates): prev, play/pause, next, seek, like, dislike, shuffle, repeat, mute, volume. Shuffle has no state to match (Maciej, 2026-12-09: YouTube Music's own button looks the same before and after).
 4. Resizing the window scales the whole layout evenly and keeps it usable at small and large sizes.
 5. Closing the mini-player or the YouTube Music tab leaves nothing broken; it can be reopened.
 6. The extension asks only for access to music.youtube.com.
@@ -89,7 +91,16 @@ A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 ## Open questions
 - ~~Default window size and position~~: 600 x 120 (5:1), placed by the browser. Used through the MVP test without complaint.
 
+## Before publishing on addons.mozilla.org
+- A build command that produces the installable file, and extension icons (48 and 96 px) in the manifest.
+- Automatic checks on GitHub (`npm run check` on every pull request).
+- A CHANGELOG, and a short privacy statement for the listing (no data collected; the manifest already declares it).
+- Recheck the 3 `npm audit` warnings in the dev tools (minimatch via web-ext).
+- Tests for the page-button code (`src/content.js`), and a test that `package.json` and `manifest.json` carry the same version.
+- A name and a logo, and find out what Mozilla's review checks.
+
 ## To check later
+- (Maciej, 2026-12-09) macOS and Windows. Firefox extensions are cross-platform, so no port should be needed, but it has only been tested on Linux (X11). Check that the window stays on top, the layout scales, and the controls work. Alt+drag is a Linux desktop feature and won't apply there.
 - (Maciej, 2026-12-09) Does it work signed out of YouTube Music? Expected: playback controls work, like/dislike make YouTube Music ask you to sign in. Test in a private window with the extension allowed there. Not tested yet.
 
 ## Future ideas (not v1)

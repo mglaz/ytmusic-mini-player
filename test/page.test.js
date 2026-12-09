@@ -49,7 +49,6 @@ describe("readState", () => {
     const state = readState();
     expect(state.like).toBe("LIKE");
     expect(state.repeat).toBe("ALL");
-    expect(state.shuffle).toBeNull(); // no on/off state exposed
     expect(state.volume).toBe(40);
     expect(state.muted).toBe(true);
     expect(state.volumeControl).toBe(true);

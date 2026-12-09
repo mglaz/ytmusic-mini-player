@@ -161,6 +161,9 @@ function createMiniPlayer(win, onAction) {
 
   // ---------- sliders: don't let updates fight the user while dragging ----------
 
+  // If a drag ends without a "change" event (the pointer is released outside
+  // the window, or the window loses focus mid-drag), unfreeze the bars shortly
+  // after, so they don't stop updating. The delay lets a normal "change" go first.
   let seeking = false;
   seekBar.addEventListener("input", () => {
     seeking = true;
@@ -180,13 +183,22 @@ function createMiniPlayer(win, onAction) {
     adjustingVolume = false;
   });
 
+  const endDrags = () =>
+    win.setTimeout(() => {
+      seeking = false;
+      adjustingVolume = false;
+    }, 300);
+  for (const type of ["pointerup", "pointercancel", "blur"]) win.addEventListener(type, endDrags);
+
   // ---------- render ----------
 
-  // Show a control's state; null state means the page didn't tell us.
-  const showToggle = (btn, name, on, found) => {
+  // Show a control's state. Greyed out, with a tooltip saying why, when its
+  // button is missing or the page doesn't report its state.
+  const showToggle = (btn, name, on, found, known) => {
     btn.classList.toggle("on", Boolean(on));
-    btn.classList.toggle("unknown", !found);
+    btn.classList.toggle("unknown", !found || !known);
     if (!found) setLabel(btn, `${name} button not found`);
+    else if (!known) setLabel(btn, `${name} state not readable`);
   };
 
   function render(state) {
@@ -226,8 +238,8 @@ function createMiniPlayer(win, onAction) {
     const likeKnown = state.like !== null;
     setIcon(like, state.like === "LIKE" ? "liked" : "like");
     setIcon(dislike, state.like === "DISLIKE" ? "disliked" : "dislike");
-    showToggle(like, "Like", state.like === "LIKE", state.available.like && likeKnown);
-    showToggle(dislike, "Dislike", state.like === "DISLIKE", state.available.dislike && likeKnown);
+    showToggle(like, "Like", state.like === "LIKE", state.available.like, likeKnown);
+    showToggle(dislike, "Dislike", state.like === "DISLIKE", state.available.dislike, likeKnown);
     if (state.available.like && likeKnown) {
       setLabel(like, state.like === "LIKE" ? "Remove like" : "Like");
     }
@@ -235,16 +247,14 @@ function createMiniPlayer(win, onAction) {
       setLabel(dislike, state.like === "DISLIKE" ? "Remove dislike" : "Dislike");
     }
 
-    // Shuffle (YouTube Music may not expose on/off; then it's a plain action)
-    showToggle(shuffle, "Shuffle", state.shuffle === true, state.available.shuffle);
-    if (state.available.shuffle) {
-      setLabel(shuffle, state.shuffle === null ? "Shuffle" : `Shuffle: ${state.shuffle ? "on" : "off"}`);
-    }
+    // Shuffle: a one-off action. YouTube Music shows no on/off state for it.
+    shuffle.classList.toggle("unknown", !state.available.shuffle);
+    setLabel(shuffle, state.available.shuffle ? "Shuffle" : "Shuffle button not found");
 
     // Repeat: off / all / one
     setIcon(repeat, state.repeat === "ONE" ? "repeatOne" : "repeat");
     showToggle(repeat, "Repeat", state.repeat === "ALL" || state.repeat === "ONE",
-      state.available.repeat && state.repeat !== null);
+      state.available.repeat, state.repeat !== null);
     if (state.available.repeat && state.repeat !== null) {
       setLabel(repeat, { NONE: "Repeat: off", ALL: "Repeat: all", ONE: "Repeat: one" }[state.repeat]);
     }
