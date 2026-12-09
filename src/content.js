@@ -2,7 +2,7 @@
 // window from a button on music.youtube.com and answer:
 //   - does it stay on top of other apps?
 //   - how is it dragged (title bar or anywhere)?
-//   - can its shape be kept when resizing (can we snap it back to 2:1)?
+//   - can its shape be kept when resizing (can we snap it back to RATIO:1)?
 //   - can it be moved to the centre of the screen (window.moveTo)?
 //   - does a volume set on <video> survive a song change?
 // This is test scaffolding, not the mini-player. It gets replaced once the
@@ -13,7 +13,9 @@
 
   const TAG = "[ytmp-spike]";
   const BUTTON_ID = "ytmp-spike-open";
-  const PIP_SIZE = { width: 480, height: 300 };
+  // Width:height ratio under trial. 2:1 in SPEC.md; Maciej asked to try 4:1.
+  const RATIO = 4;
+  const PIP_SIZE = { width: 600, height: 150 };
 
   // ---------- log (shown in the PiP window and in the page console) ----------
 
@@ -202,7 +204,7 @@
     body { font: 12px/1.4 system-ui, sans-serif; background: #111; color: #eee;
            display: flex; flex-direction: column; gap: 6px; padding: 6px; overflow: auto; }
     .stage { flex: 0 0 auto; display: flex; justify-content: center; }
-    .box { width: min(100%, 220px); aspect-ratio: 2 / 1; border: 2px dashed #f55;
+    .box { width: min(100%, 440px); aspect-ratio: ${RATIO} / 1; border: 2px dashed #f55;
            display: flex; align-items: center; justify-content: center; text-align: center;
            padding: 4px; }
     .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -229,9 +231,9 @@
     const box = el("div", { className: "box" }, sizeInfo);
 
     const centreBtn = el("button", { textContent: "Centre window" });
-    const snapBtn = el("button", { textContent: "Snap to 2:1 now" });
+    const snapBtn = el("button", { textContent: `Snap to ${RATIO}:1 now` });
     const autoSnap = el("input", { type: "checkbox" });
-    const autoSnapLabel = el("label", {}, autoSnap, " auto-snap to 2:1 after resize");
+    const autoSnapLabel = el("label", {}, autoSnap, ` auto-snap to ${RATIO}:1 after resize`);
 
     const volSlider = el("input", { type: "range", min: "0", max: "100", step: "1" });
     const volInfo = el("span");
@@ -257,7 +259,7 @@
     const showSize = () => {
       const ratio = (win.innerWidth / win.innerHeight).toFixed(2);
       sizeInfo.textContent =
-        `This box should stay 2:1.\n` +
+        `This box should stay ${RATIO}:1.\n` +
         `Window content ${win.innerWidth}×${win.innerHeight} (ratio ${ratio}), ` +
         `outer ${win.outerWidth}×${win.outerHeight}, at x=${win.screenX} y=${win.screenY}. ` +
         `Screen ${win.screen.availWidth}×${win.screen.availHeight}.`;
@@ -288,11 +290,11 @@
       }, 400);
     });
 
-    // --- snap to 2:1 (window.resizeTo) ---
+    // --- snap to RATIO:1 (window.resizeTo) ---
     let snapping = false;
     const snap = (why) => {
       const chromeH = win.outerHeight - win.innerHeight;
-      const wantOuterH = Math.round(win.innerWidth / 2) + chromeH;
+      const wantOuterH = Math.round(win.innerWidth / RATIO) + chromeH;
       if (Math.abs(wantOuterH - win.outerHeight) <= 3) return;
       const before = `${win.innerWidth}×${win.innerHeight}`;
       snapping = true;
