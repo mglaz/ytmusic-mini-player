@@ -1,0 +1,59 @@
+# Manual test checklist
+
+Run in Firefox (151+), signed in to YouTube Music, before calling v1 done (SPEC.md, "Definition of done").
+Tick each box; write what went wrong next to any that fail.
+
+## Setup
+- [ ] `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → `src/manifest.json` (or **Reload** if already loaded).
+- [ ] Open or reload https://music.youtube.com and play a song from a playlist or album (so next/previous have somewhere to go).
+
+## Opening
+- [ ] A pop-out icon (window with a music note) is in the player bar, near volume/repeat/shuffle. Not a red round button in the corner.
+- [ ] Clicking it opens the mini-player (wide, short, 5:1).
+- [ ] Toolbar icon, YouTube Music tab in front: opens the mini-player, **or** shows a message bottom-right and flashes the player-bar button. Write down which, and the message.
+- [ ] Toolbar icon, another tab in front: switches to the YouTube Music tab, then as above.
+- [ ] Toolbar icon, no YouTube Music tab open: opens one.
+- [ ] Clicking the player-bar icon while the mini-player is open closes it and opens a new one ("Reopen"). Note where it appears.
+
+## Floating
+- [ ] Click into another app (terminal, file manager) and make it large: the mini-player stays on top.
+- [ ] Drag it by its title bar. Alt+drag from anywhere also moves it.
+
+## Shows the right thing (compare with YouTube Music)
+- [ ] Cover, title, artist and album match.
+- [ ] Elapsed time counts up every second; total time matches.
+- [ ] Skip to the next song in YouTube Music: cover, title, artist, album, time all update within about a second.
+- [ ] Long titles are cut off with "…", not wrapped.
+
+## Controls: mini-player → YouTube Music
+- [ ] Play/pause: YouTube Music pauses and plays; icon matches.
+- [ ] Click and drag on the progress bar: playback jumps there.
+- [ ] Previous / next: YouTube Music changes song.
+- [ ] Like: YouTube Music shows liked; click again removes it.
+- [ ] Dislike: same.
+- [ ] Shuffle: YouTube Music shuffles. Does the mini-player's shuffle icon show on/off? Does YouTube Music's?
+- [ ] Repeat: cycles off → all → one → off, matching YouTube Music's repeat button.
+- [ ] Volume bar: YouTube Music's volume slider moves with it, and the sound changes.
+- [ ] Mute: YouTube Music mutes; icon changes; unmute restores.
+
+## Controls: YouTube Music → mini-player
+- [ ] Pause/play in YouTube Music: mini-player icon follows.
+- [ ] Seek in YouTube Music: mini-player time follows.
+- [ ] Like/dislike in YouTube Music: mini-player follows.
+- [ ] Repeat in YouTube Music: mini-player follows.
+- [ ] Volume and mute in YouTube Music: mini-player follows.
+
+## Resizing
+- [ ] Make the window bigger and smaller: everything scales together, nothing rearranges.
+- [ ] Make it tall and narrow, then short and wide: layout stays 5:1, black bars fill the rest.
+- [ ] Still usable when small (buttons clickable).
+
+## Closing
+- [ ] Close the mini-player: YouTube Music keeps playing normally; the button reopens it.
+- [ ] Close the YouTube Music tab: the mini-player closes too; reopening YouTube Music and the mini-player works.
+
+## Errors
+- [ ] No red error bar appeared during the tests above. (If one did, note its text: it names what wasn't found.)
+
+## Permissions
+- [ ] `about:addons` → YouTube Music Mini-Player → Permissions: only music.youtube.com.

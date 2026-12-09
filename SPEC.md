@@ -1,6 +1,8 @@
-# YouTube Music Mini-Player: Spec (v1.0, 2026-12-09)
+# YouTube Music Mini-Player: Spec (v1.1, 2026-12-09)
 
 Status: **approved by Maciej, 2026-12-09**. Building can start. The open question at the bottom uses the proposal until Maciej changes it.
+
+v1.1 (2026-12-09): updated with the spike results and Maciej's decisions after them: 5:1 layout, black bars on resize, volume through YouTube Music's own control, title bar / Alt+drag for moving. Details in DECISIONS.md.
 
 ## Goal
 A Firefox extension that "unpins" the YouTube Music player bar into a small floating window that stays above every other window, like Firefox's video picture-in-picture, so music can be controlled without switching back to the YouTube Music tab.
@@ -15,14 +17,14 @@ A Firefox extension that "unpins" the YouTube Music player bar into a small floa
 - **Controlling playback:** YouTube Music stays the source of truth and its own UI stays in sync. Per control:
   - Play/pause and seek: through the `<video>` element (a standard browser API; YouTube Music follows it).
   - Next, previous, like, dislike, shuffle, repeat: click YouTube Music's real buttons. They're found by their HTML (selectors in `src/selectors.js`), never by screen position. Prefer YouTube Music's element and class names, not text labels (those change with the UI language) or button order.
-  - Volume and mute: to be decided by an early test. Setting it on the `<video>` element may get reset by YouTube Music when the song changes; if so, use YouTube Music's own volume control.
+  - Volume and mute: through YouTube Music's own volume control (its player's volume methods). Spike 1 showed that setting volume on the `<video>` element does survive song changes, but YouTube Music's volume slider doesn't follow it, so the two would disagree.
   - If a button can't be found, the mini-player says so (for example "Shuffle button not found") instead of silently doing nothing.
 - **Shown state is confirmed state:** the mini-player shows what YouTube Music reports, not what it assumes a click did.
 - **Updates:** time and progress refresh every second, everything else updates on change.
 
 ## Ways to open it
 1. **Button in the YouTube Music player bar** (next to the volume/repeat/shuffle icons), with a picture-in-picture icon. Primary.
-2. **Toolbar button** (extension icon, top right of Firefox). Needs a spike: the API only opens a window in response to a click *in the page*, so a toolbar click may not be allowed to open it directly. If it can't, the toolbar button focuses the YouTube Music tab and highlights the in-page button.
+2. **Toolbar button** (extension icon, top right of Firefox). The API only opens a window in response to a click *in the page*, so a toolbar click may not be allowed to open it directly. The toolbar button focuses the YouTube Music tab (opens one if there's none) and tries; if Firefox refuses, it shows why and highlights the in-page button.
 
 ## Mini-player contents
 - Album cover, song title, artist, album name
@@ -32,29 +34,26 @@ A Firefox extension that "unpins" the YouTube Music player bar into a small floa
 - Shuffle, repeat (state shown, repeat cycles off / all / one like YouTube Music)
 - Mute toggle and volume slider (vertical)
 
-## Layout (agreed 2026-12-09)
-About twice as wide as tall:
+## Layout (agreed 2026-12-09, made 5:1 the same day)
+Five times as wide as tall (Maciej tried 4:1 and asked for flatter, so it covers less of the screen):
 
 ```
-┌───────────────────────────────────────────────┐
-│ ┌────────┐  Song title                    ┃   │
-│ │ album  │  Artist · Album                ┃   │
-│ │ cover  │                                ●   │
-│ └────────┘                                ┃   │
-│ 1:23 ━━━━━━━━━━●────────────────── 3:45   ┃   │
-│  👎  👍     ⏮   ⏯   ⏭     🔀  🔁         🔈   │
-└───────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│ ┌──────┐  Song title                                                  ┃  │
+│ │album │  Artist · Album                                              ●  │
+│ │cover │  1:23 ━━━━━━━━━━━━━━━━━━●──────────────────────────── 3:45   ┃  │
+│ └──────┘   👎  👍              ⏮   ⏯   ⏭              🔀  🔁         🔈  │
+└──────────────────────────────────────────────────────────────────────────┘
 ```
 
-- Top: cover on the left, title and "artist · album" beside it. Long text is cut off with "…".
-- Middle: progress bar with elapsed and total time; click to seek.
-- Bottom row, three groups: dislike, like | previous, play/pause, next | shuffle, repeat.
+- Left: cover, full height.
+- Middle, top to bottom: title; "artist · album" (long text is cut off with "…"); progress bar with elapsed and total time, click to seek; three groups of buttons: dislike, like | previous, play/pause, next | shuffle, repeat.
 - Right edge: vertical volume bar with the mute button under it.
 
 ## Window behaviour
-- **Resizing:** the whole layout scales as one piece, both axes at the same rate, like zooming a picture. No rearranging at different sizes. If the window is dragged to a different shape, the content stays in proportion, centred, with plain background filling the extra space. Whether the window's shape can be locked is a spike question (see below).
-- **Moving:** the user drags the window around the screen. Whether that's by a title bar or by click-and-drag anywhere depends on what Firefox gives this kind of window (spike question).
-- **Lost window:** a "Reopen" action closes the mini-player and opens it again where Firefox places new windows. The extension can't move the window itself; whether centring it is possible is checked in the spike.
+- **Resizing:** the whole layout scales as one piece, both axes at the same rate, like zooming a picture. No rearranging at different sizes. If the window is dragged to a different shape, the content stays in proportion, centred, with black bars filling the extra space (like video picture-in-picture). The window's shape can't be locked: Firefox only lets a page reshape its PiP window within a few seconds of a click inside it (spike 1).
+- **Moving:** by the title bar Firefox gives the window, or Alt+drag anywhere (a desktop feature on Linux Mint). The window can't be borderless and page content can't move it (spike 1).
+- **Lost window:** "Reopen": clicking the in-page (or toolbar) button while the mini-player is open closes it and opens it again, asking Firefox for its default place. The extension can't move or centre the window itself (`moveTo` is ignored, spike 1).
 
 ## Icons
 - Inside the mini-player: Google's Material Symbols (Apache 2.0, the style YouTube Music uses), bundled in the extension, never loaded from the network.
@@ -81,13 +80,15 @@ A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 ## To check during setup (Claude Code does this on Maciej's machine)
 - Firefox version is 151 or newer.
 - Operating system, and on Linux whether the desktop session is X11 or Wayland. On Wayland, some desktops don't let apps keep a window on top. **First build step is a spike:** open a Document Picture-in-Picture window from a button on music.youtube.com and confirm it stays above another app. If it doesn't, stop and rethink before building the rest.
-- Whether the toolbar icon can open the window (second spike).
+- Whether the toolbar icon can open the window (second spike). Built; result pending.
 - In the first spike, also check: does the window have a title bar, or can it be dragged from anywhere? Can its shape (aspect ratio) be kept when resizing? Can it be moved to the centre of the screen (for "Reopen")?
+- **Spike 1 results (2026-12-09, Firefox 162, X11/Cinnamon):** stays on top of other apps; has a Firefox title bar; Alt+drag works; shape can't be locked; can't be moved from code; `<video>` volume survives song changes but YouTube Music's slider doesn't follow it.
 
 ## Open questions
-- Default window size and position (proposal: 360 x 180 to match the roughly 2:1 layout, let the browser place it; Firefox remembers the size).
+- Default window size and position (proposal: 600 x 120 to match the 5:1 layout, let the browser place it).
 
 ## Future ideas (not v1)
 - Customise which controls the mini-player shows.
 - (Maciej, 2026-12-09) Clicking the cover or title jumps back to the YouTube Music tab.
 - (Maciej, 2026-12-09) Run YouTube Music out of sight, in a separate hidden or minimal browser window, so the music tab isn't a distraction. Keep bookmarked playlists, or paste a playlist link, and play it with or without shuffle from the mini-player, with all the other controls.
+- (Maciej, 2026-12-09) Designable, dynamic backgrounds for the mini-player: flowing red motion (colour selectable), cursor-reactive, music-reactive, and colours taken from the album cover.
