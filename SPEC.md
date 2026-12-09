@@ -1,6 +1,6 @@
-# YouTube Music Mini-Player: Spec (draft v0.3, 2026-12-09)
+# YouTube Music Mini-Player: Spec (v1.0, 2026-12-09)
 
-Status: **draft, not yet agreed**. Open questions at the bottom. No code until Maciej signs off on this file.
+Status: **approved by Maciej, 2026-12-09**. Building can start. The open question at the bottom uses the proposal until Maciej changes it.
 
 ## Goal
 A Firefox extension that "unpins" the YouTube Music player bar into a small floating window that stays above every other window, like Firefox's video picture-in-picture, so music can be controlled without switching back to the YouTube Music tab.
