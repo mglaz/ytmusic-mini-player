@@ -13,7 +13,7 @@
 
   // ---------- in-page button ----------
 
-  // "Pop-out window" with a music note; same drawing as icons/popout-note.svg.
+  // "Pop-out window" with a music note.
   function makeOpenIcon() {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
@@ -68,7 +68,7 @@
     for (const type of ["click", "mousedown", "mouseup", "pointerdown", "pointerup", "touchstart", "touchend"]) {
       btn.addEventListener(type, (event) => event.stopPropagation());
     }
-    btn.addEventListener("click", () => openMiniPlayer("in-page button"));
+    btn.addEventListener("click", () => openMiniPlayer());
     return btn;
   }
 
@@ -102,12 +102,10 @@
 
   let current = null; // { win, ui, stop, scheduleRender } while a window is open
 
-  // Returns { opened: true } or { opened: false, error }.
-  async function openMiniPlayer(via) {
+  async function openMiniPlayer() {
     const fail = (error) => {
-      console.warn(TAG, `Opening via ${via} failed:`, error);
-      if (via === "in-page button") alert(`Mini-player: could not open the window.\n${error}`);
-      return { opened: false, error };
+      console.warn(TAG, "Opening failed:", error);
+      alert(`Mini-player: could not open the window.\n${error}`);
     };
     const found = getDocPipApi();
     if (!found) return fail("This Firefox doesn't support Document Picture-in-Picture (needs 151+).");
@@ -126,7 +124,6 @@
     }
     current?.stop();
     current = attach(win);
-    return { opened: true };
   }
 
   // ---------- keeping the window up to date ----------
@@ -204,55 +201,6 @@
     setTimeout(instance.scheduleRender, 150);
     setTimeout(instance.scheduleRender, 600);
   }
-
-  // ---------- toolbar button (background.js) ----------
-
-  // If the toolbar click can't open the window, point at the in-page button (SPEC.md).
-  // Firefox only opens the window after a click inside the page, and a toolbar
-  // click doesn't count (spike 2, 2026-12-09), so this is the usual outcome.
-  function highlightButton(reason) {
-    const btn = document.getElementById(BUTTON_ID);
-    const toast = document.createElement("div");
-    const userActivation = /user activation/i.test(reason);
-    toast.textContent = userActivation
-      ? "Firefox only opens the mini-player from a click on this page. " +
-        (btn ? "Click the flashing button in the player bar." : "The player-bar button wasn't found either.")
-      : `The mini-player couldn't open (${reason}). ` +
-        (btn ? "Try the flashing button in the player bar." : "The player-bar button wasn't found either.");
-    Object.assign(toast.style, {
-      position: "fixed",
-      right: "16px",
-      bottom: "140px",
-      maxWidth: "360px",
-      zIndex: "10000",
-      background: "#222",
-      color: "#fff",
-      border: "2px solid #f33",
-      borderRadius: "8px",
-      padding: "10px 14px",
-      font: "14px/1.4 system-ui, sans-serif",
-    });
-    document.body.append(toast);
-    let flashes = 0;
-    const timer = setInterval(() => {
-      flashes += 1;
-      if (btn) btn.style.outline = flashes % 2 ? "3px solid #f33" : "none";
-      if (flashes >= 16) {
-        clearInterval(timer);
-        if (btn) btn.style.outline = "none";
-        toast.remove();
-      }
-    }, 500);
-  }
-
-  browser.runtime.onMessage.addListener((message) => {
-    if (message?.type !== "toolbar-open") return undefined;
-    const via = `toolbar (tab ${message.tabWasActive ? "was active" : "focused first"})`;
-    return openMiniPlayer(via).then((result) => {
-      if (!result.opened) highlightButton(result.error);
-      return result;
-    });
-  });
 
   // ---------- start ----------
 

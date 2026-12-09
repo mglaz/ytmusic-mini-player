@@ -9,10 +9,7 @@ Tick each box; write what went wrong next to any that fail.
 
 ## Opening
 - [ ] A pop-out icon (window with a music note) is in the player bar, near volume/repeat/shuffle. Not a red round button in the corner.
-- [ ] Clicking it opens the mini-player (wide, short, 5:1).
-- [ ] Toolbar icon, YouTube Music tab in front: opens the mini-player, **or** shows a message bottom-right and flashes the player-bar button. Write down which, and the message.
-- [ ] Toolbar icon, another tab in front: switches to the YouTube Music tab, then as above.
-- [ ] Toolbar icon, no YouTube Music tab open: opens one.
+- [ ] Clicking it opens the mini-player (wide, short, 5:1), and YouTube Music's page stays as it was (the full player doesn't unroll).
 - [ ] Clicking the player-bar icon while the mini-player is open closes it and opens a new one ("Reopen"). Note where it appears.
 
 ## Floating
@@ -59,4 +56,5 @@ Tick each box; write what went wrong next to any that fail.
 - [ ] `about:addons` → YouTube Music Mini-Player → Permissions: only music.youtube.com.
 
 ## Runs
-- 2026-12-09, Maciej, Firefox 162 / Linux Mint (X11): all pass except: toolbar icon can't open the window directly (Firefox needs a click in the page; fallback message + flashing button works, as the spec allows), and the in-page button also opened YouTube Music's full player (fixed after this run, needs a recheck). Shuffle on/off display not yet reported.
+- 2026-12-09, Maciej, Firefox 162 / Linux Mint (X11): all pass except: toolbar icon can't open the window directly (Firefox needs a click in the page; fallback message + flashing button works, as the spec allows), and the in-page button also opened YouTube Music's full player (fixed after this run, needs a recheck). Shuffle works.
+- 2026-12-09, Maciej: shuffle confirmed working. MVP agreed done; toolbar button removed afterwards (not in this checklist any more).

@@ -2,6 +2,44 @@
 
 A Firefox extension that "unpins" the YouTube Music player bar into a small floating window that stays above every other window, like Firefox's video picture-in-picture, so music can be controlled without switching back to the YouTube Music tab.
 
-**Status: in development.** See [SPEC.md](SPEC.md) for the plan.
+**Status: MVP (0.1.0).** Works on the author's machine; not on addons.mozilla.org yet.
 
-Licensed under the [MIT License](LICENSE).
+## What it does
+- Adds a pop-out button to YouTube Music's player bar. Click it and a small, wide (5:1) window opens and stays on top of other apps.
+- Shows the cover, title, artist, album, progress and time, updated live.
+- Controls: previous, play/pause, next, seek, like, dislike, shuffle, repeat (off / all / one), volume and mute. Everything stays in sync with YouTube Music both ways.
+- Resizing scales the whole player evenly; extra space becomes black bars.
+- If YouTube Music changes its page and a control can't be found, the mini-player says which one.
+
+## Try it
+Needs Firefox 151 or newer (for Document Picture-in-Picture).
+
+1. Clone this repo.
+2. In Firefox, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick `src/manifest.json`.
+3. Open https://music.youtube.com, play something, and click the pop-out icon in the player bar.
+
+The extension only has access to music.youtube.com. It sends nothing anywhere and has no analytics.
+
+## Known limits
+- The window has Firefox's title bar and address strip. Browsers don't let pages or extensions remove them (it's a safety feature).
+- Firefox only opens the window after a click inside the page, so there's no toolbar button.
+- Moving the window: drag its title bar, or Alt+drag anywhere on Linux desktops that support it.
+
+## Development
+Plain JavaScript, no build step. Node is only for dev tools.
+
+```
+npm install
+npm run check   # eslint + web-ext lint + tests
+npm run dev     # opens a temporary Firefox profile with the extension
+```
+
+- [SPEC.md](SPEC.md): what's being built and why.
+- [DECISIONS.md](DECISIONS.md): decision log.
+- [docs/manual-test.md](docs/manual-test.md): the manual test checklist.
+
+## Plans
+More to come: publishing on addons.mozilla.org, optional one-line scrolling titles, designable backgrounds, and more. See "Future ideas" in [SPEC.md](SPEC.md).
+
+## Licence
+[MIT](LICENSE). Icons: Google Material Symbols, [Apache 2.0](src/icons/LICENSE-material-symbols.txt).

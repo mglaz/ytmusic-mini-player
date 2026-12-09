@@ -1,8 +1,10 @@
-# YouTube Music Mini-Player: Spec (v1.1, 2026-12-09)
+# YouTube Music Mini-Player: Spec (v1.2, 2026-12-09)
 
 Status: **approved by Maciej, 2026-12-09**. Building can start. The open question at the bottom uses the proposal until Maciej changes it.
 
 v1.1 (2026-12-09): updated with the spike results and Maciej's decisions after them: 5:1 layout, black bars on resize, volume through YouTube Music's own control, title bar / Alt+drag for moving. Details in DECISIONS.md.
+
+v1.2 (2026-12-09): toolbar button dropped from v1 (Firefox won't open the window from it). MVP agreed done by Maciej; released as 0.1.0.
 
 ## Goal
 A Firefox extension that "unpins" the YouTube Music player bar into a small floating window that stays above every other window, like Firefox's video picture-in-picture, so music can be controlled without switching back to the YouTube Music tab.
@@ -24,7 +26,7 @@ A Firefox extension that "unpins" the YouTube Music player bar into a small floa
 
 ## Ways to open it
 1. **Button in the YouTube Music player bar** (next to the volume/repeat/shuffle icons), with a picture-in-picture icon. Primary.
-2. **Toolbar button** (extension icon, top right of Firefox). The API only opens a window in response to a click *in the page*, so a toolbar click may not be allowed to open it directly. The toolbar button focuses the YouTube Music tab (opens one if there's none) and tries; if Firefox refuses, it shows why and highlights the in-page button. Spike 2 (2026-12-09): Firefox refuses ("requires user activation"), so the highlight is what the toolbar button does.
+2. ~~Toolbar button~~: dropped from v1 (Maciej, 2026-12-09). Firefox only opens the window after a click inside the page, and a toolbar click doesn't count (spike 2: "requires user activation"). A fallback that flashed the in-page button worked, but Maciej preferred no toolbar button for now.
 
 ## Mini-player contents
 - Album cover, song title, artist, album name
@@ -57,7 +59,7 @@ Five times as wide as tall (Maciej tried 4:1 and asked for flatter, so it covers
 
 ## Icons
 - Inside the mini-player: Google's Material Symbols (Apache 2.0, the style YouTube Music uses), bundled in the extension, never loaded from the network.
-- In-page button and toolbar icon: a "pop-out window" symbol (a rectangle with a smaller one in the corner) with a music note.
+- In-page button: a "pop-out window" symbol (a rectangle with a smaller one in the corner) with a music note.
 
 ## Definition of done (v1)
 A demo, on Maciej's machine, in Firefox, playing YouTube Music:
@@ -85,12 +87,14 @@ A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 - **Spike 1 results (2026-12-09, Firefox 162, X11/Cinnamon):** stays on top of other apps; has a Firefox title bar; Alt+drag works; shape can't be locked; can't be moved from code; `<video>` volume survives song changes but YouTube Music's slider doesn't follow it.
 
 ## Open questions
-- Default window size and position (proposal: 600 x 120 to match the 5:1 layout, let the browser place it).
+- ~~Default window size and position~~: 600 x 120 (5:1), placed by the browser. Used through the MVP test without complaint.
 
 ## Future ideas (not v1)
 - Customise which controls the mini-player shows.
 - (Maciej, 2026-12-09) Clicking the cover or title jumps back to the YouTube Music tab.
 - (Maciej, 2026-12-09) Run YouTube Music out of sight, in a separate hidden or minimal browser window, so the music tab isn't a distraction. Keep bookmarked playlists, or paste a playlist link, and play it with or without shuffle from the mini-player, with all the other controls.
 - (Maciej, 2026-12-09) Designable, dynamic backgrounds for the mini-player: flowing red motion (colour selectable), cursor-reactive, music-reactive, and colours taken from the album cover.
+- (Maciej, 2026-12-09) Publish on addons.mozilla.org: needs a name, a logo, and passing Mozilla's review (find out what they check).
+- (Maciej, 2026-12-09) A toolbar button that does something useful (for example a quick-controls menu). It can't open the floating window itself.
 - (Maciej, 2026-12-09) Optional one-line text: title, artist and album on the same row, scrolling sideways (like a news ticker) when they don't fit.
 - (Maciej, 2026-12-09) Borderless look: hide Firefox's address strip and the title bar. Not possible from the extension; possible as an optional personal tweak (`userChrome.css` for the strip, removing the window manager's title bar on X11), with documented trade-offs.
