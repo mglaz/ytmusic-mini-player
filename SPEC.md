@@ -101,6 +101,7 @@ Goal: YouTube Music without a visible tab, so the mini-player is all you see.
 - **Start a mix from a song you like:** a button in the mini-player that starts YouTube Music's mix (radio) based on the current song.
 
 ### Other ideas
+- (Maciej, 2026-12-09) Different layouts to choose from: even wider, square, tall.
 - Customise which controls the mini-player shows.
 - (Maciej, 2026-12-09) Clicking the cover or title jumps back to the YouTube Music tab.
 - (Maciej, 2026-12-09) Run YouTube Music out of sight, in a separate hidden or minimal browser window, so the music tab isn't a distraction. Keep bookmarked playlists, or paste a playlist link, and play it with or without shuffle from the mini-player, with all the other controls.
@@ -108,4 +109,4 @@ Goal: YouTube Music without a visible tab, so the mini-player is all you see.
 - (Maciej, 2026-12-09) Publish on addons.mozilla.org: needs a name, a logo, and passing Mozilla's review (find out what they check).
 - (Maciej, 2026-12-09) A toolbar button that does something useful (for example a quick-controls menu). It can't open the floating window itself.
 - (Maciej, 2026-12-09) Optional one-line text: title, artist and album on the same row, scrolling sideways (like a news ticker) when they don't fit.
-- (Maciej, 2026-12-09) Borderless look: hide Firefox's address strip and the title bar. Not possible from the extension; possible as an optional personal tweak (`userChrome.css` for the strip, removing the window manager's title bar on X11), with documented trade-offs.
+- (Maciej, 2026-12-09) Borderless look: hide Firefox's address strip and the title bar. Not possible from the extension; possible as an optional personal tweak (`userChrome.css` for the strip, removing the window manager's title bar on X11), with documented trade-offs. Maciej decided not to try the personal tweak (2026-12-09).
