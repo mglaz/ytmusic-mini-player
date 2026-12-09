@@ -59,3 +59,4 @@ Tick each box; write what went wrong next to any that fail.
 ## Runs
 - 2026-12-09, Maciej, Firefox 162 / Linux Mint (X11): all pass except: toolbar icon can't open the window directly (Firefox needs a click in the page; fallback message + flashing button works, as the spec allows), and the in-page button also opened YouTube Music's full player (fixed after this run, needs a recheck). Shuffle works.
 - 2026-12-09, Maciej: shuffle confirmed working. MVP agreed done; toolbar button removed afterwards (not in this checklist any more).
+- 2026-12-09: post-MVP fixes (PR #6) merged without a Firefox recheck. Still to check: Space after opening the mini-player pauses the music and doesn't reopen it.
