@@ -3,7 +3,7 @@
 // and runs its button presses against the page. Owns all state; the PiP
 // window has no extension APIs (CLAUDE.md).
 
-/* global SELECTORS, readState, pageActions, PageError, createMiniPlayer, MINI_PLAYER_SIZE, cloneInto */
+/* global SELECTORS, readState, pageActions, PageError, createMiniPlayer, MINI_PLAYER_SIZE, showPageNote, hidePageNote, cloneInto */
 
 (() => {
   "use strict";
@@ -108,12 +108,15 @@
   let current = null; // { win, ui, stop, scheduleRender } while a window is open
 
   async function openMiniPlayer() {
-    const fail = (error) => {
-      console.warn(TAG, "Opening failed:", error);
-      alert(`Mini-player: could not open the window.\n${error}`);
+    // A note on the page in plain words; the technical detail goes to the console.
+    const fail = (message, detail) => {
+      console.warn(TAG, "Opening failed:", detail ?? message);
+      showPageNote(message, document.getElementById(BUTTON_ID));
     };
     const found = getDocPipApi();
-    if (!found) return fail("This Firefox doesn't support Document Picture-in-Picture (needs 151+).");
+    if (!found) {
+      return fail("The mini-player needs Firefox 151 or newer (for Document Picture-in-Picture). Update Firefox and try again.");
+    }
 
     let options = { ...MINI_PLAYER_SIZE };
     // "Reopen": if one is already open, ask for the default place, not the remembered one.
@@ -125,8 +128,13 @@
       // Needs user activation: a recent click or key press inside this page.
       win = await found.api.requestWindow(options);
     } catch (err) {
-      return fail(`${err?.name}: ${err?.message}`);
+      const message =
+        err?.name === "NotAllowedError"
+          ? "Firefox didn't allow the mini-player to open. Click the pop-out button again."
+          : "Couldn't open the mini-player. Click the pop-out button to try again.";
+      return fail(message, `${err?.name}: ${err?.message}`);
     }
+    hidePageNote();
     current?.stop();
     current = attach(win);
   }
