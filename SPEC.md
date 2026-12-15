@@ -1,4 +1,4 @@
-# YouTube Music Mini-Player: Spec (v1.3, 2026-12-09)
+# Mini-Player for YouTube Music: Spec (v1.4, 2026-12-15)
 
 Status: **approved by Maciej, 2026-12-09**. Building can start. The open question at the bottom uses the proposal until Maciej changes it.
 
@@ -8,12 +8,14 @@ v1.2 (2026-12-09): toolbar button dropped from v1 (Firefox won't open the window
 
 v1.3 (2026-12-09): shuffle has no on/off state to show; pre-publishing task list; macOS/Windows check.
 
+v1.4 (2026-12-15): 1.0.0 release prepared for addons.mozilla.org: new name, extension icon, in-page note instead of alert(), CI, build script, CHANGELOG, store listing draft.
+
 ## Goal
 A Firefox extension that "unpins" the YouTube Music player bar into a small floating window that stays above every other window, like Firefox's video picture-in-picture, so music can be controlled without switching back to the YouTube Music tab.
 
 ## Scope
 - In: Firefox desktop (151 or newer), music.youtube.com only.
-- Out for v1: youtube.com videos, Chrome (likely works later with small changes, not tested in v1), mobile, customising which controls show (planned for v2), publishing on addons.mozilla.org.
+- Out for v1: youtube.com videos, Chrome (likely works later with small changes, not tested in v1), mobile, customising which controls show (planned for v2). Publishing on addons.mozilla.org is in scope from v1.4 (release 1.0.0).
 
 ## How it works (technical approach)
 - **Floating window:** the browser's Document Picture-in-Picture API. Firefox shipped it in version 151 (May 2026). It opens an always-on-top window that can hold any HTML, which is exactly what this needs. Chrome has had it since 2023.
@@ -62,6 +64,8 @@ Five times as wide as tall (Maciej tried 4:1 and asked for flatter, so it covers
 ## Icons
 - Inside the mini-player: Google's Material Symbols (Apache 2.0, the style YouTube Music uses), bundled in the extension, never loaded from the network.
 - In-page button: a "pop-out window" symbol (a rectangle with a smaller one in the corner) with a music note.
+- Extension icon (Add-ons page and store, 48 and 96 px): a dark rounded square with a progress bar and previous / pause / next, made by Maciej with Google Gemini. Source at 512 px in `assets/icon-512.png`, outside `src` so it doesn't ship.
+- If the window can't open, a note appears on the page next to the in-page button (not an `alert()`), saying what to do in plain words. It stays until clicked, or until the window opens.
 
 ## Definition of done (v1)
 A demo, on Maciej's machine, in Firefox, playing YouTube Music:
@@ -92,12 +96,14 @@ A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 - ~~Default window size and position~~: 600 x 120 (5:1), placed by the browser. Used through the MVP test without complaint.
 
 ## Before publishing on addons.mozilla.org
-- A build command that produces the installable file, and extension icons (48 and 96 px) in the manifest.
-- Automatic checks on GitHub (`npm run check` on every pull request).
-- A CHANGELOG, and a short privacy statement for the listing (no data collected; the manifest already declares it).
-- Recheck the 3 `npm audit` warnings in the dev tools (minimatch via web-ext).
-- Tests for the page-button code (`src/content.js`), and a test that `package.json` and `manifest.json` carry the same version.
-- A name and a logo, and find out what Mozilla's review checks.
+- [x] A build command that produces the installable file (`npm run build`), and extension icons (48 and 96 px) in the manifest.
+- [x] Automatic checks on GitHub (`npm run check` on every pull request and push to main).
+- [x] A CHANGELOG, and a short privacy statement for the listing (in `docs/amo-listing.md`).
+- [x] Recheck the `npm audit` warnings in the dev tools (2026-12-15: now 8 moderate, all inside web-ext's own dependencies, still dev-only; left as is).
+- [x] A test that `package.json` and `manifest.json` carry the same version.
+- [ ] Tests for the page-button code (`src/content.js`). Only the new page note is tested so far; the rest is left for later.
+- [x] A name ("Mini-Player for YouTube Music") and a logo.
+- [ ] Find out what Mozilla's review checks (reviewer notes drafted in `docs/amo-listing.md`).
 
 ## To check later
 - (Maciej, 2026-12-09) macOS and Windows. Firefox extensions are cross-platform, so no port should be needed, but it has only been tested on Linux (X11). Check that the window stays on top, the layout scales, and the controls work. Alt+drag is a Linux desktop feature and won't apply there.
@@ -117,7 +123,6 @@ Goal: YouTube Music without a visible tab, so the mini-player is all you see.
 - (Maciej, 2026-12-09) Clicking the cover or title jumps back to the YouTube Music tab.
 - (Maciej, 2026-12-09) Run YouTube Music out of sight, in a separate hidden or minimal browser window, so the music tab isn't a distraction. Keep bookmarked playlists, or paste a playlist link, and play it with or without shuffle from the mini-player, with all the other controls.
 - (Maciej, 2026-12-09) Designable, dynamic backgrounds for the mini-player: flowing red motion (colour selectable), cursor-reactive, music-reactive, and colours taken from the album cover.
-- (Maciej, 2026-12-09) Publish on addons.mozilla.org: needs a name, a logo, and passing Mozilla's review (find out what they check).
 - (Maciej, 2026-12-09) A toolbar button that does something useful (for example a quick-controls menu). It can't open the floating window itself.
 - (Maciej, 2026-12-09) Optional one-line text: title, artist and album on the same row, scrolling sideways (like a news ticker) when they don't fit.
 - (Maciej, 2026-12-09) Borderless look: hide Firefox's address strip and the title bar. Not possible from the extension; possible as an optional personal tweak (`userChrome.css` for the strip, removing the window manager's title bar on X11), with documented trade-offs. Maciej decided not to try the personal tweak (2026-12-09).
