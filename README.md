@@ -1,8 +1,10 @@
-# ytmusic-mini-player
+# Mini-Player for YouTube Music
 
 A Firefox extension that "unpins" the YouTube Music player bar into a small floating window that stays above every other window, like Firefox's video picture-in-picture, so music can be controlled without switching back to the YouTube Music tab.
 
-**Status: MVP (0.1.0).** Works on the author's machine; not on addons.mozilla.org yet.
+**Status: 1.0.0, being prepared for addons.mozilla.org.** Repository name: ytmusic-mini-player.
+
+Not affiliated with Google or YouTube. YouTube Music is a trademark of Google LLC.
 
 ## What it does
 - Adds a pop-out button to YouTube Music's player bar. Click it and a small, wide (5:1) window opens and stays on top of other apps.
@@ -32,14 +34,16 @@ Plain JavaScript, no build step. Node is only for dev tools.
 npm install
 npm run check   # eslint + web-ext lint + tests
 npm run dev     # opens a temporary Firefox profile with the extension
+npm run build   # makes the zip for addons.mozilla.org in web-ext-artifacts/
 ```
 
 - [SPEC.md](SPEC.md): what's being built and why.
 - [DECISIONS.md](DECISIONS.md): decision log.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version.
 - [docs/manual-test.md](docs/manual-test.md): the manual test checklist.
 
 ## Plans
-More to come: publishing on addons.mozilla.org, optional one-line scrolling titles, designable backgrounds, and more. See "Future ideas" in [SPEC.md](SPEC.md).
+More to come: optional one-line scrolling titles, designable backgrounds, and more. See "Future ideas" in [SPEC.md](SPEC.md).
 
 ## Licence
-[MIT](LICENSE). Icons: Google Material Symbols, [Apache 2.0](src/icons/LICENSE-material-symbols.txt).
+[MIT](LICENSE). Player icons: Google Material Symbols, [Apache 2.0](src/icons/LICENSE-material-symbols.txt). Extension icon (`src/icons/icon-*.png`, source in `assets/`): made for this project with Google Gemini.

@@ -1,8 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Music Mini-Player",
-  "version": "0.1.0",
-  "description": "Floating always-on-top mini-player for YouTube Music.",
+  "name": "Mini-Player for YouTube Music",
+  "version": "1.0.0",
+  "description": "Control YouTube Music from a small window that stays on top of other apps. Not affiliated with Google or YouTube.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
   "host_permissions": [
     "https://music.youtube.com/*"
   ],
@@ -17,6 +21,7 @@
         "util.js",
         "page.js",
         "mini-player.js",
+        "page-note.js",
         "content.js"
       ],
       "run_at": "document_idle"
