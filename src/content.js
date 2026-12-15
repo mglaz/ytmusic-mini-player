@@ -115,7 +115,7 @@
     };
     const found = getDocPipApi();
     if (!found) {
-      return fail("The mini-player needs Firefox 151 or newer (for Document Picture-in-Picture). Update Firefox and try again.");
+      return fail("Couldn't open the mini-player: Document Picture-in-Picture is turned off or missing in this Firefox.");
     }
 
     let options = { ...MINI_PLAYER_SIZE };

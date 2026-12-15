@@ -54,7 +54,7 @@ Tick each box; write what went wrong next to any that fail.
 - [ ] No red error bar appeared during the tests above. (If one did, note its text: it names what wasn't found.)
 
 ## Permissions
-- [ ] `about:addons` → YouTube Music Mini-Player → Permissions: only music.youtube.com.
+- [ ] `about:addons` → Mini-Player for YouTube Music → Permissions: only music.youtube.com.
 
 ## Runs
 - 2026-12-09, Maciej, Firefox 162 / Linux Mint (X11): all pass except: toolbar icon can't open the window directly (Firefox needs a click in the page; fallback message + flashing button works, as the spec allows), and the in-page button also opened YouTube Music's full player (fixed after this run, needs a recheck). Shuffle works.

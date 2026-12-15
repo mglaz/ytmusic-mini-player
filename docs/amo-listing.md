@@ -54,7 +54,10 @@ MIT
 Not needed: the extension collects and sends no data, and the manifest declares `data_collection_permissions: none`. Leave the field empty.
 
 ## Release notes for 1.0.0
-First public release. See CHANGELOG.md, section 1.0.0.
+First public release.
+- New name: Mini-Player for YouTube Music. Not affiliated with Google or YouTube.
+- Extension icon.
+- If the mini-player can't open, a note on the YouTube Music page says so, instead of a pop-up box. Click the note to close it.
 
 ## Notes for reviewers
 - **No build step, no minification, no third-party libraries.** The uploaded zip is the `src` folder of https://github.com/mglaz/ytmusic-mini-player as written (zipped with `web-ext build`). No source code upload is needed.

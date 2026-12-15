@@ -52,7 +52,7 @@ function showPageNote(message, anchor) {
     note.style.right = "16px";
   }
 
-  // Like our button, keep clicks from reaching the player bar underneath.
+  // Same as our button: clicks on the note stay on the note.
   for (const type of ["mousedown", "mouseup", "pointerdown", "pointerup"]) {
     note.addEventListener(type, (event) => event.stopPropagation());
   }
