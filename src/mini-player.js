@@ -247,9 +247,10 @@ function createMiniPlayer(win, onAction) {
       setLabel(dislike, state.like === "DISLIKE" ? "Remove dislike" : "Dislike");
     }
 
-    // Shuffle: a one-off action. YouTube Music shows no on/off state for it.
-    shuffle.classList.toggle("unknown", !state.available.shuffle);
-    setLabel(shuffle, state.available.shuffle ? "Shuffle" : "Shuffle button not found");
+    // Shuffle: lit while on. Plain "Shuffle" otherwise, not "off", because some
+    // versions of YouTube Music don't report a state.
+    showToggle(shuffle, "Shuffle", state.shuffle, state.available.shuffle, true);
+    if (state.available.shuffle) setLabel(shuffle, state.shuffle ? "Shuffle: on" : "Shuffle");
 
     // Repeat: off / all / one
     setIcon(repeat, state.repeat === "ONE" ? "repeatOne" : "repeat");

@@ -29,7 +29,7 @@ Tick each box; write what went wrong next to any that fail.
 - [ ] Previous / next: YouTube Music changes song.
 - [ ] Like: YouTube Music shows liked; click again removes it.
 - [ ] Dislike: same.
-- [ ] Shuffle: YouTube Music shuffles the queue. (No on/off state to check: YouTube Music doesn't show one.)
+- [ ] Shuffle: YouTube Music shuffles the queue. The mini-player's shuffle button lights up when YouTube Music's does and goes dark when it's turned off, whichever of the two you click.
 - [ ] Repeat: cycles off → all → one → off, matching YouTube Music's repeat button.
 - [ ] Volume bar: YouTube Music's volume slider moves with it, and the sound changes.
 - [ ] Mute: YouTube Music mutes; icon changes; unmute restores.
@@ -47,6 +47,7 @@ Tick each box; write what went wrong next to any that fail.
 - [ ] Still usable when small (buttons clickable).
 
 ## Closing
+- [ ] Maximize the mini-player (double-click its title bar), close it and open it again: it opens small, at its default size.
 - [ ] Close the mini-player: YouTube Music keeps playing normally; the button reopens it.
 - [ ] Close the YouTube Music tab: the mini-player closes too; reopening YouTube Music and the mini-player works.
 
@@ -54,7 +55,7 @@ Tick each box; write what went wrong next to any that fail.
 - [ ] No red error bar appeared during the tests above. (If one did, note its text: it names what wasn't found.)
 
 ## Permissions
-- [ ] `about:addons` → YouTube Music Mini-Player → Permissions: only music.youtube.com.
+- [ ] `about:addons` → Mini-Player for YouTube Music → Permissions: only music.youtube.com.
 
 ## Runs
 - 2026-12-09, Maciej, Firefox 162 / Linux Mint (X11): all pass except: toolbar icon can't open the window directly (Firefox needs a click in the page; fallback message + flashing button works, as the spec allows), and the in-page button also opened YouTube Music's full player (fixed after this run, needs a recheck). Shuffle works.

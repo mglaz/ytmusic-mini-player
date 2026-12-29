@@ -18,6 +18,7 @@ const STATE = {
   artwork: "https://example.test/cover.jpg",
   like: "LIKE",
   repeat: "ONE",
+  shuffle: false,
   volume: 40,
   muted: false,
   volumeControl: true,
@@ -73,11 +74,17 @@ describe("mini-player", () => {
     expect(button("YouTube Music volume control not found")).not.toBeNull();
   });
 
-  it("shows shuffle as a plain action, never on or off", () => {
+  it("lights up shuffle while it's on, and only then", () => {
     ui.render(STATE);
     const shuffle = button("Shuffle");
     expect(shuffle.classList.contains("on")).toBe(false);
     expect(shuffle.classList.contains("unknown")).toBe(false);
+    ui.render({ ...STATE, shuffle: true });
+    expect(button("Shuffle: on")).toBe(shuffle);
+    expect(shuffle.classList.contains("on")).toBe(true);
+    ui.render(STATE);
+    expect(button("Shuffle")).toBe(shuffle);
+    expect(shuffle.classList.contains("on")).toBe(false);
   });
 
   it("unfreezes the seek bar if a drag ends without a change event", () => {

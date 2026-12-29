@@ -1,6 +1,6 @@
 {
   "name": "ytmusic-mini-player",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Floating always-on-top mini-player for YouTube Music (Firefox extension)",
   "license": "MIT",
@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "lint:ext": "web-ext lint --source-dir src",
     "test": "vitest run",
+    "build": "web-ext build --source-dir src --overwrite-dest",
     "check": "npm run --silent lint && npm run --silent lint:ext && npm run --silent test"
   },
   "devDependencies": {

@@ -67,6 +67,15 @@ describe("readState", () => {
     expect(Object.values(state.available).some(Boolean)).toBe(false);
   });
 
+  it("reads shuffle as on only while the player bar has shuffle-on", () => {
+    const bar = document.querySelector("ytmusic-player-bar");
+    expect(readState().shuffle).toBe(false);
+    bar.setAttribute("shuffle-on", "");
+    expect(readState().shuffle).toBe(true);
+    bar.removeAttribute("shuffle-on");
+    expect(readState().shuffle).toBe(false);
+  });
+
   it("ignores unexpected attribute values", () => {
     document.querySelector("ytmusic-like-button-renderer").setAttribute("like-status", "WEIRD");
     expect(readState().like).toBeNull();
