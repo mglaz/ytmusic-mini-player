@@ -6,15 +6,15 @@ Draft for the 1.0.0 submission. Paste each part into the matching field of Mozil
 Mini-Player for YouTube Music
 
 ## Summary
-(Max 250 characters. This one: 199.)
+(Max 250 characters. This one: 216.)
 
-A small window that stays on top of your other apps, so you can see and control YouTube Music without switching tabs. Play, skip, seek, like, repeat and volume. Not affiliated with Google or YouTube.
+A small window that stays on top of your other apps, so you can see and control YouTube Music without switching tabs. Open it from the player bar at the bottom of YouTube Music. Not affiliated with Google or YouTube.
 
 ## Description
 Mini-Player for YouTube Music unpins the player bar into a small, wide window that floats above every other window, like Firefox's picture-in-picture for videos. Keep working in another app and still see what's playing and control it.
 
 **How to use it**
-Open music.youtube.com, play something, and click the pop-out button in the player bar (a window with a music note, next to the volume control). Click it again to reopen the window in its default place.
+Open music.youtube.com, play something, and click the pop-out button in the player bar at the bottom of the page, where the play/pause button and song info are. The button looks like a window with a music note and sits next to the volume control. Click it again to reopen the window in its default place.
 
 **What it shows**
 - Cover, title, artist and album
@@ -57,6 +57,7 @@ Not needed: the extension collects and sends no data, and the manifest declares 
 First public release.
 - New name: Mini-Player for YouTube Music. Not affiliated with Google or YouTube.
 - Extension icon.
+- The shuffle button lights up while shuffle is on.
 - If the mini-player can't open, a note on the YouTube Music page says so, instead of a pop-up box. Click the note to close it.
 
 ## Notes for reviewers

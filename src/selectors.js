@@ -41,8 +41,10 @@ const PAGE_ATTRIBUTES = Object.freeze({
   repeatValues: Object.freeze(["NONE", "ALL", "ONE"]),
   // On volumeSlider: its level 0-100. Names checked in this order.
   volumeLevel: Object.freeze(["aria-valuenow", "value"]),
-  // Shuffle has no on/off state: YouTube Music's shuffle button shuffles the
-  // queue once and looks the same afterwards (Maciej, 2026-12-09).
+  // On playerBar, present only while shuffle is on. YouTube Music's own styles
+  // light up its shuffle button from it. It's behind a YouTube feature switch:
+  // where that's off, the attribute never appears and shuffle never shows as on.
+  shuffleOn: "shuffle-on",
 });
 
 // Methods on the moviePlayer element (page world) used for volume and mute.

@@ -1,6 +1,6 @@
 # 1.0.0 release: next steps
 
-Where things stand (2026-12-15): all release work is done and committed on the branch `release-1.0.0`, which is **not pushed yet**. `npm run check` passes (46 tests), the reviewer subagent has run and its fixes are in. See DECISIONS.md, 2026-12-15 entries.
+Where things stand (2026-12-15): all release work is done on the branch `release-1.0.0`. Update 2026-12-29: pushed, PR #8 is open (step 1 done), and shuffle now shows its on state. See DECISIONS.md, 2026-12-15 and 2026-12-29 entries.
 
 1. **Push and open the PR (Claude, after Maciej says yes).** Push `release-1.0.0` and open a pull request into main. The new GitHub check runs on it for the first time.
 2. **Merge (Maciej).** Once the check is green, merge the PR on GitHub.

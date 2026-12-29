@@ -29,7 +29,7 @@ Tick each box; write what went wrong next to any that fail.
 - [ ] Previous / next: YouTube Music changes song.
 - [ ] Like: YouTube Music shows liked; click again removes it.
 - [ ] Dislike: same.
-- [ ] Shuffle: YouTube Music shuffles the queue. (No on/off state to check: YouTube Music doesn't show one.)
+- [ ] Shuffle: YouTube Music shuffles the queue. The mini-player's shuffle button lights up when YouTube Music's does and goes dark when it's turned off, whichever of the two you click.
 - [ ] Repeat: cycles off → all → one → off, matching YouTube Music's repeat button.
 - [ ] Volume bar: YouTube Music's volume slider moves with it, and the sound changes.
 - [ ] Mute: YouTube Music mutes; icon changes; unmute restores.

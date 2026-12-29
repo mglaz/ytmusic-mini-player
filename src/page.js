@@ -72,6 +72,11 @@ function readRepeat() {
   return null;
 }
 
+// Absent means off, so unlike like/repeat a renamed attribute can't be detected.
+function readShuffle() {
+  return Boolean(findOnPage(SELECTORS.playerBar)?.hasAttribute(PAGE_ATTRIBUTES.shuffleOn));
+}
+
 function readVolume(video) {
   const api = playerApi();
   if (api) {
@@ -104,6 +109,7 @@ function readState() {
     artwork: meta.artwork || findOnPage(SELECTORS.playerBarCover)?.src || "",
     like: readLike(),
     repeat: readRepeat(),
+    shuffle: readShuffle(),
     ...readVolume(video),
     available: {
       previous: Boolean(findOnPage(SELECTORS.previousButton)),

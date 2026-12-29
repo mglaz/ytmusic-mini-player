@@ -1,4 +1,4 @@
-# Mini-Player for YouTube Music: Spec (v1.4, 2026-12-15)
+# Mini-Player for YouTube Music: Spec (v1.5, 2026-12-29)
 
 Status: **approved by Maciej, 2026-12-09**. Building can start. The open question at the bottom uses the proposal until Maciej changes it.
 
@@ -9,6 +9,8 @@ v1.2 (2026-12-09): toolbar button dropped from v1 (Firefox won't open the window
 v1.3 (2026-12-09): shuffle has no on/off state to show; pre-publishing task list; macOS/Windows check.
 
 v1.4 (2026-12-15): 1.0.0 release prepared for addons.mozilla.org: new name, extension icon, in-page note instead of alert(), CI, build script, CHANGELOG, store listing draft.
+
+v1.5 (2026-12-29): shuffle shows as on or off, now that YouTube Music reports it.
 
 ## Goal
 A Firefox extension that "unpins" the YouTube Music player bar into a small floating window that stays above every other window, like Firefox's video picture-in-picture, so music can be controlled without switching back to the YouTube Music tab.
@@ -37,7 +39,7 @@ A Firefox extension that "unpins" the YouTube Music player bar into a small floa
 - Progress bar with elapsed / total time, updated every second; click to seek
 - Previous, play/pause, next
 - Like, dislike (state shown, toggles)
-- Shuffle (a one-off action: YouTube Music shows no on/off state for it, so neither does the mini-player), repeat (state shown, cycles off / all / one like YouTube Music)
+- Shuffle (lit while YouTube Music reports it as on), repeat (state shown, cycles off / all / one like YouTube Music)
 - Mute toggle and volume slider (vertical)
 
 ## Layout (agreed 2026-12-09, made 5:1 the same day)
@@ -71,7 +73,7 @@ Five times as wide as tall (Maciej tried 4:1 and asked for flatter, so it covers
 A demo, on Maciej's machine, in Firefox, playing YouTube Music:
 1. The mini-player opens from the in-page button and floats above other apps (checked with another app focused on top).
 2. It shows cover, title, artist, album, progress and time, all matching YouTube Music, and they update when the song changes.
-3. Every control works and its state matches YouTube Music both ways (change it in the mini-player, YouTube Music updates; change it in YouTube Music, the mini-player updates): prev, play/pause, next, seek, like, dislike, shuffle, repeat, mute, volume. Shuffle has no state to match (Maciej, 2026-12-09: YouTube Music's own button looks the same before and after).
+3. Every control works and its state matches YouTube Music both ways (change it in the mini-player, YouTube Music updates; change it in YouTube Music, the mini-player updates): prev, play/pause, next, seek, like, dislike, shuffle, repeat, mute, volume. Shuffle's state comes from the player bar's `shuffle-on` attribute; where YouTube Music doesn't set it, shuffle never shows as on.
 4. Resizing the window scales the whole layout evenly and keeps it usable at small and large sizes.
 5. Closing the mini-player or the YouTube Music tab leaves nothing broken; it can be reopened.
 6. The extension asks only for access to music.youtube.com.

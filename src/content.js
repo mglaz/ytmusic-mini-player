@@ -171,7 +171,7 @@
       for (const e of videoEvents) video?.addEventListener(e, scheduleRender);
     };
 
-    // Player bar changes: like and repeat state, buttons appearing or going.
+    // Player bar changes: like, shuffle and repeat state, buttons appearing or going.
     const observer = new MutationObserver(scheduleRender);
     let observedBar = null;
     const watchBar = () => {
