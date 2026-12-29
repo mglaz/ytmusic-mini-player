@@ -58,6 +58,7 @@ First public release.
 - New name: Mini-Player for YouTube Music. Not affiliated with Google or YouTube.
 - Extension icon.
 - The shuffle button lights up while shuffle is on.
+- The mini-player always opens at its default size, instead of sometimes filling the screen.
 - If the mini-player can't open, a note on the YouTube Music page says so, instead of a pop-up box. Click the note to close it.
 
 ## Notes for reviewers

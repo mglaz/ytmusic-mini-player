@@ -47,6 +47,7 @@ Tick each box; write what went wrong next to any that fail.
 - [ ] Still usable when small (buttons clickable).
 
 ## Closing
+- [ ] Maximize the mini-player (double-click its title bar), close it and open it again: it opens small, at its default size.
 - [ ] Close the mini-player: YouTube Music keeps playing normally; the button reopens it.
 - [ ] Close the YouTube Music tab: the mini-player closes too; reopening YouTube Music and the mini-player works.
 

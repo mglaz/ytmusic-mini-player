@@ -61,6 +61,7 @@ Five times as wide as tall (Maciej tried 4:1 and asked for flatter, so it covers
 ## Window behaviour
 - **Resizing:** the whole layout scales as one piece, both axes at the same rate, like zooming a picture. No rearranging at different sizes. If the window is dragged to a different shape, the content stays in proportion, centred, with black bars filling the extra space (like video picture-in-picture). The window's shape can't be locked: Firefox only lets a page reshape its PiP window within a few seconds of a click inside it (spike 1).
 - **Moving:** by the title bar Firefox gives the window, or Alt+drag anywhere (a desktop feature on Linux Mint). The window can't be borderless and page content can't move it (spike 1).
+- **Opening:** always asks Firefox for the default size and place, not the last window's (since 2026-12-29: it sometimes reopened filling the screen).
 - **Lost window:** "Reopen": clicking the in-page button while the mini-player is open closes it and opens it again, asking Firefox for its default place. The extension can't move or centre the window itself (`moveTo` is ignored, spike 1).
 
 ## Icons

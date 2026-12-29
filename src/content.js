@@ -118,9 +118,9 @@
       return fail("Couldn't open the mini-player: Document Picture-in-Picture is turned off or missing in this Firefox.");
     }
 
-    let options = { ...MINI_PLAYER_SIZE };
-    // "Reopen": if one is already open, ask for the default place, not the remembered one.
-    if (current) options.preferInitialWindowPlacement = true;
+    // Always ask for the default size and place. Otherwise Firefox may bring back
+    // the last window's, so one that was once maximized reopens filling the screen.
+    let options = { ...MINI_PLAYER_SIZE, preferInitialWindowPlacement: true };
     if (found.page) options = cloneInto(options, window);
 
     let win;
