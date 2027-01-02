@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2027-01-01)
 First public release, for addons.mozilla.org.
 - New name: Mini-Player for YouTube Music. Not affiliated with Google or YouTube.
 - Extension icon (48 and 96 px).
