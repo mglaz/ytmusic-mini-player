@@ -2,7 +2,7 @@
 
 A Firefox extension that "unpins" the YouTube Music player bar into a small floating window that stays above every other window, like Firefox's video picture-in-picture, so music can be controlled without switching back to the YouTube Music tab.
 
-**Status: 1.0.0, being prepared for addons.mozilla.org.** Repository name: ytmusic-mini-player.
+**Status: 1.0.0, [available on addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/miniplayer-for-youtube-music/).** Repository name: ytmusic-mini-player.
 
 Not affiliated with Google or YouTube. YouTube Music is a trademark of Google LLC.
 
@@ -15,6 +15,10 @@ Not affiliated with Google or YouTube. YouTube Music is a trademark of Google LL
 
 ## Try it
 Needs Firefox 151 or newer (for Document Picture-in-Picture).
+
+Install it from [addons.mozilla.org](https://addons.mozilla.org/en-US/firefox/addon/miniplayer-for-youtube-music/), then follow step 3.
+
+To run it from source instead:
 
 1. Clone this repo.
 2. In Firefox, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick `src/manifest.json`.
